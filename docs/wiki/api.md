@@ -100,14 +100,14 @@ Library Mode disables Simple Cover 5e's automation only. API calls still evaluat
 
 Integrations that need rule-adjusted cover should pass the dnd5e activity to the cover query and apply the returned `{ cover, bonus }` as desired.
 
-### Get LoS
+### Reach Check
 
 ```js
 api.getLOS(attackerDoc, targetDoc, ctx = null)
 // returns: { hasLOS: boolean, targetLosPoints: Array<{ x: number, y: number, blocked: boolean }> } | null
 ```
 
-Check whether any point of the target can be reached from the attacker's vision origin, using the walls of **Wall Type for Cover**. The `ctx` value is optional.
+Check whether any point of the target can be reached from the attacker's vision origin, using the walls of **Wall Type for Cover**. `hasLOS` is `true` if at least one point can be reached. The `ctx` value is optional.
 
 The array `targetLosPoints` is used only for debugging purposes.
 
@@ -134,6 +134,17 @@ api.setDialogNote(dialogConfig, { cover, target, icon = "", label = "", hint = "
 - `icon`: `string` - A Font Awesome class string, e.g. `"fa-solid fa-circle-info"`.
 - `label`: `string` - The note label text, e.g. `"Half Cover"`.
 - `hint`: `string` - The note HTML/text, e.g. `"+2 to save rolls."`.
+
+### Remove Dialog Note
+
+Remove the note of a target. An open dialog drops it on its next render.
+
+```js
+api.removeDialogNote(dialogConfig, target)
+```
+
+- `dialogConfig`: `object` - The dialog configuration object or the open dialog.
+- `target`: `string` - The target identifier the note was set with.
 
 ## Ready Hook
 

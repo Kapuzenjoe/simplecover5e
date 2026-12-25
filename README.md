@@ -82,7 +82,7 @@ The screenshots show the debug overlay (see [Hover & Debug](#hover--debug)).
 <table>
   <tr>
     <td>
-      <strong>Elevation-aware cover and LoS</strong><br>
+      <strong>Elevation-aware cover</strong><br>
       <img src="docs/example-elevation-los-cover.png" alt="Cover debug lines showing elevated attacker and target sampling with scene levels" width="100%">
     </td>
   </tr>
@@ -126,7 +126,7 @@ Automation covers rolls, conditions, and clean-up. Library Mode turns all of it 
   so a GM has to be connected.
 - **Clean-up.** Conditions can clear when the combat turn changes or ends, or when a token moves during
   combat, for the tokens set by Cover Removal Scope. A GM button in the Token controls removes cover on demand.
-- **Combat only.** Apply Cover Only In Combat limits the automation to active encounters.
+- **Combat only.** Cover Only in Combat limits the automation to active encounters.
 
 <table>
   <tr>
@@ -154,7 +154,7 @@ Automation covers rolls, conditions, and clean-up. Library Mode turns all of it 
   Persistent Target Labels keeps the label on your targeted tokens.
 - **Debug overlay.** Show Cover Debug Lines draws the evaluated Cover Lines, green when clear, yellow for Half
   Cover, orange for Three-Quarters Cover, and red for Total Cover. It also outlines the token shapes used for
-  attacker, target, and blocking creatures and marks the line-of-sight sample points. Lines also show an icon
+  attacker, target, and blocking creatures and marks the reach check sample points. Lines also show an icon
   for the wall, Region, or creature that blocks them and the estimated share of the target's height that is
   blocked.
 

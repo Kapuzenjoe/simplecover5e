@@ -81,7 +81,7 @@ export function getTokenExternalRadius(token) {
 /* -------------------------------------------- */
 
 /**
- * Determine whether a token should be treated as a blocking creature for cover and line-of-sight (LOS) occlusion.
+ * Determine whether a token should be treated as a blocking creature for cover.
  * Hidden, dead, or ethereal creatures are ignored.
  * @param {Token5e|TokenDocument5e} token The token or token document to evaluate.
  * @returns {boolean} True if the token is considered blocking.

@@ -21,11 +21,11 @@
       },
       "RemoveOnCombat": {
         "Name": "Clear Cover on Turn Change",
-        "Hint": "Removes cover effects on combat turn changes, within the configured Cover Removal Scope."
+        "Hint": "Removes cover effects when the turn changes or combat ends."
       },
       "RemoveOnMove": {
         "Name": "Clear Cover on Movement",
-        "Hint": "Removes cover effects when a token moves, within the configured Cover Removal Scope."
+        "Hint": "Removes cover effects when a token moves during combat."
       },
       "coverHints": {
         "Name": "Cover Notes in Roll Dialogs",
@@ -171,7 +171,8 @@
         "Label": "Cover Automation",
         "Hint": "Configure cover automation and what information is shown in roll dialogs. If Library Mode is enabled, all automation is disabled and this menu is locked.",
         "Groups": {
-          "General": "Automation"
+          "General": "Automation",
+          "Combat": "Combat"
         },
         "LibraryModeWarning": "Library Mode is active. Automation features are disabled. See the wiki: https://github.com/Kapuzenjoe/simplecover5e/wiki/API-(Library-Mode). Some modules may enable Library Mode automatically (e.g. Midi-QOL)."
       }

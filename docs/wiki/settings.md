@@ -25,6 +25,22 @@ When enabled, the GM chat view shows a warning icon on attack target rows and sa
 
 When enabled, Simple Cover 5e acts as a cover provider only. Cover calculations remain available through the API, but automatic roll handling, cover effects, and roll dialog mutations are disabled. Some integrations, such as Midi-QOL with `simplecover5e` selected as its cover calculation mode, may cause Simple Cover 5e to behave as library-only during their workflows.
 
+### Ignore Cover: AoE Templates
+
+Controls when cover checks are skipped for area-of-effect templates. Options are **Disabled** (default), **Ranged AoE** (skips cover for templates with a ranged origin — not self, touch, or special range), and **All AoE** (skips cover whenever any template is defined).
+
+### Cover Only in Combat
+
+When enabled, Simple Cover 5e only performs automatic cover calculation while a combat encounter is active.
+
+### Clear Cover on Turn Change
+
+When enabled, cover effects are automatically cleared when the combat turn changes or the encounter ends. The affected tokens depend on **Cover Removal Scope**.
+
+### Clear Cover on Movement
+
+When enabled, cover effects are automatically cleared when a token moves on the scene of the active combat encounter. The affected tokens depend on **Cover Removal Scope**.
+
 ### Cover Removal Scope
 
 Choose which tokens are affected when cover effects are cleared:
@@ -35,22 +51,6 @@ Choose which tokens are affected when cover effects are cleared:
   Clears cover only from tokens currently in the combat tracker.
 - **Player-Owned Tokens Only**
   Clears cover only from tokens that are player-owned.
-
-### Ignore Cover: AoE Templates
-
-Controls when cover checks are skipped for area-of-effect templates. Options are **Disabled** (default), **Ranged AoE** (skips cover for templates with a ranged origin — not self, touch, or special range), and **All AoE** (skips cover whenever any template is defined).
-
-### Apply Cover Only In Combat
-
-When enabled, Simple Cover 5e only performs automatic cover calculation while a combat encounter is active.
-
-### Clear Cover on Combat Updates
-
-When enabled, cover effects are automatically cleared when the active combat turn changes. The affected tokens depend on **Cover Removal Scope**.
-
-### Clear Cover on Token Movement
-
-When enabled, cover effects are automatically cleared when a token moves during an active combat encounter. The affected tokens depend on **Cover Removal Scope**.
 
 ### Scene Control: Remove Cover Effects (GM)
 
@@ -104,7 +104,7 @@ The button next to **Gridless Token Shape** explicitly applies the selected shap
 
 ### Engine Rules
 
-These settings fine-tune the engine's **pixel-based geometry** used for cover and LoS checks. They help avoid corner-grazing artifacts by moving sampling points inward and by slightly shrinking creature occluder bounds.
+These settings fine-tune the engine's **pixel-based geometry** used for cover checks. They help avoid corner-grazing artifacts by moving sampling points inward and by slightly shrinking creature occluder bounds.
 
 All values are **integer pixels only**. Attacker Inset and Target Inset **cannot be set below 1**, Occluder Inset **cannot be set below 0**. Additionally, each value is capped at **max 30% of the current grid size**.
 

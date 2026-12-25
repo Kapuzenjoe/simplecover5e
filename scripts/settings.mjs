@@ -211,6 +211,7 @@ const SETTINGS = [
     hint: "SIMPLE_COVER_5E.Settings.Hover.Hint",
     key: SETTING_KEYS.HOVER,
     name: "SIMPLE_COVER_5E.Settings.Hover.Name",
+    onChange: () => refreshTargetLabels(),
     requiresReload: false,
     scope: "world",
     type: new foundry.data.fields.StringField({

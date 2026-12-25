@@ -84,6 +84,21 @@ function getTargetName(target, systemTargets) {
 /* -------------------------------------------- */
 
 /**
+ * Create the note list before a roll dialog opens. The options of an open dialog are frozen, so notes can only be added
+ * to it later if the list already exists.
+ * @param {BasicRollProcessConfiguration} config Roll process configuration.
+ * @param {BasicRollDialogConfiguration} dialog The dialog configuration object.
+ * @returns {void}
+ */
+export function onPreRollDialogNotes(config, dialog) {
+  dialog.options ??= {};
+  dialog.options[MODULE_ID] ??= {};
+  dialog.options[MODULE_ID].notes ??= [];
+}
+
+/* -------------------------------------------- */
+
+/**
  * Insert module notes into a rendered roll configuration dialog.
  * @param {RollConfigurationDialog} dialog The roll configuration dialog being rendered.
  * @param {HTMLElement} html The rendered dialog element.
@@ -117,7 +132,7 @@ async function prepareDialogNote(note) {
   const icon = String(note?.icon ?? "");
   const isIconPath = icon.includes("/");
   const enrichedHint = await foundry.applications.ux.TextEditor.enrichHTML(String(note?.hint ?? ""), {
-    secrets: true
+    secrets: game.user.isGM
   });
   const content = document.createElement("template");
   content.innerHTML = enrichedHint.trim();

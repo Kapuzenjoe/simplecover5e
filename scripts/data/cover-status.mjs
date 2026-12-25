@@ -6,12 +6,25 @@ import { log } from "../utils.mjs";
  * @import { ActorCoverStates, CoverLevel, CoverRemovalScope } from "../_types.mjs";
  */
 
+const clearCoverSemaphore = new foundry.utils.Semaphore(1);
+
 /**
- * Clear module-managed system cover effects for the configured scope.
+ * Clear module-managed system cover effects for the configured scope, serialized to avoid duplicate deletions.
  * @param {Combat|null} combat The active combat, if any.
  * @returns {Promise<void>} Resolves when the batch delete operation has settled.
  */
-export async function clearSystemCoverEffects(combat) {
+export function clearSystemCoverEffects(combat) {
+  return clearCoverSemaphore.add(_clearSystemCoverEffects, combat);
+}
+
+/* -------------------------------------------- */
+
+/**
+ * Delete module-managed system cover effects for the configured scope.
+ * @param {Combat|null} combat The active combat, if any.
+ * @returns {Promise<void>}
+ */
+async function _clearSystemCoverEffects(combat) {
   try {
     const scope = game.settings.get(MODULE_ID, SETTING_KEYS.COVER_SCOPE);
     const targets = resolveTokensForScope(combat, scope);

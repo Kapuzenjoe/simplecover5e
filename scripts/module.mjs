@@ -1,7 +1,7 @@
 import { initApi, readyApi } from "./api.mjs";
 import { onRenderChatMessage } from "./applications/chat-message.mjs";
 import CoverObstacleRegionBehaviorConfig from "./applications/region-behavior-config.mjs";
-import { onRenderRollConfigurationDialog } from "./applications/roll-configuration-dialog.mjs";
+import { onPreRollDialogNotes, onRenderRollConfigurationDialog } from "./applications/roll-configuration-dialog.mjs";
 import { clearCoverDebug } from "./canvas/debug.mjs";
 import {
   onCanvasTearDown, onControlToken, onDeleteToken, onHoverToken, onMoveToken, onRefreshToken, onTargetToken
@@ -55,6 +55,7 @@ Hooks.once("init", () => {
   );
 
   initDaeIntegration();
+  Hooks.on("dnd5e.preRoll", onPreRollDialogNotes);
   Hooks.on("renderRollConfigurationDialog", onRenderRollConfigurationDialog);
   Hooks.on("dnd5e.renderChatMessage", onRenderChatMessage);
   Hooks.on("hoverToken", onHoverToken);

@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.3.2
+
+- Added an API function to remove a note from the roll dialog.
+- Fixed adding a note to an open roll dialog failing if it had none before.
+- Fixed Cover Obstacle Regions granting cover from Levels that are neither the attacker's, the target's, nor between them.
+- Fixed Clear Cover on Movement removing cover on the combat's scene when a token moved on a different scene.
+- Fixed Clear Cover on Movement showing error notifications when several tokens moved at once.
+- Fixed hover and target labels showing outdated values after a token moved or the hover setting changed.
+- Fixed secret blocks in roll dialog notes being visible to players.
+- Fixed the line of sight API function failing when tokens were passed instead of token documents.
+
 ## 2.3.1
 
 - Changed the cover options in the roll dialog to be ordered from None to Total Cover.

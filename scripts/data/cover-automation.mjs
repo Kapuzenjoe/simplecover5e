@@ -55,7 +55,7 @@ export async function clearCoverOnCombatChange(combat) {
  */
 export async function clearCoverOnMovement(token) {
   const active = game.combats?.active;
-  if ( !active ) return;
+  if ( !active?.combatants.some(c => c.sceneId === token.parent.id) ) return;
   if ( !rollAutomationEnabled(active) ) return;
   if ( !game.users.activeGM?.isSelf ) return;
   if ( !game.settings.get(MODULE_ID, SETTING_KEYS.RMV_ON_MOVE) ) return;
