@@ -401,9 +401,9 @@ export default class CoverEvaluation {
     }
 
     corners.forEach(c => c.elevation = center?.elevation ?? 0);
-    corners.forEach(c => c.level = center?.level ?? null);
 
     td._constrainTestPoints(corners, {});
+    corners.forEach(c => c.level = center?.level ?? null);
     return corners;
   }
 

@@ -241,6 +241,7 @@ const SETTINGS = [
     hint: "SIMPLE_COVER_5E.Settings.HoverLabelPosition.Hint",
     key: SETTING_KEYS.HOVER_LABEL_POSITION,
     name: "SIMPLE_COVER_5E.Settings.HoverLabelPosition.Name",
+    onChange: () => refreshTargetLabels(),
     requiresReload: false,
     scope: "user",
     type: new foundry.data.fields.StringField({
@@ -260,6 +261,7 @@ const SETTINGS = [
     hint: "SIMPLE_COVER_5E.Settings.HoverLabelYOffset.Hint",
     key: SETTING_KEYS.HOVER_LABEL_Y_OFFSET,
     name: "SIMPLE_COVER_5E.Settings.HoverLabelYOffset.Name",
+    onChange: () => refreshTargetLabels(),
     requiresReload: false,
     scope: "user",
     type: new foundry.data.fields.NumberField({
@@ -273,6 +275,7 @@ const SETTINGS = [
     hint: "SIMPLE_COVER_5E.Settings.HoverLabelXOffset.Hint",
     key: SETTING_KEYS.HOVER_LABEL_X_OFFSET,
     name: "SIMPLE_COVER_5E.Settings.HoverLabelXOffset.Name",
+    onChange: () => refreshTargetLabels(),
     requiresReload: false,
     scope: "user",
     type: new foundry.data.fields.NumberField({

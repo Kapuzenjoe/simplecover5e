@@ -57,8 +57,8 @@
         "Hint": "Cover checks ignore tokens that are friendly to the attacker."
       },
       "IgnoreAOECover": {
-        "Name": "Ignore Cover: AoE Templates",
-        "Hint": "Skips cover checks for area-of-effect templates.",
+        "Name": "Ignore AoE Cover",
+        "Hint": "Area of effect saves ignore all cover, even embedded, and remove manual cover.",
         "Options": {
           "None": "Disabled",
           "Range": "Ranged AoE",

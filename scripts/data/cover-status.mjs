@@ -65,8 +65,12 @@ async function _clearSystemCoverEffects(combat) {
 export function getActorCoverStates(actor) {
   const effects = actor?.appliedEffects ?? [];
   const systemCoverEffects = getSystemCoverEffects();
+  const effectBonus = actor?.overrides?.system?.attributes?.ac?.cover ?? 0;
 
   let embeddedCover = "none";
+  if ( effectBonus >= COVER.BONUS.threeQuarters ) embeddedCover = "threeQuarters";
+  else if ( effectBonus >= COVER.BONUS.half ) embeddedCover = "half";
+
   for ( const effect of effects ) {
     const isSystemEffect = systemCoverEffects.some(({ effectId }) => effect.id === effectId);
     if ( isSystemEffect ) continue;
@@ -198,14 +202,14 @@ async function _applyCoverStatus(actor, cover) {
 async function _toggleCoverStatus(actor, cover) {
   const desiredStatusId = COVER.IDS[cover];
 
-  if ( desiredStatusId ) {
-    if ( actor.statuses.has(desiredStatusId) ) return;
-    await actor.toggleStatusEffect(desiredStatusId, { active: true, overlay: false });
-    return;
-  }
+  const staleIds = getSystemCoverEffects()
+    .filter(({ statusId, effectId }) => (statusId !== desiredStatusId) && actor.effects.has(effectId))
+    .map(({ effectId }) => effectId);
+  if ( staleIds.length ) await actor.deleteEmbeddedDocuments("ActiveEffect", staleIds);
 
-  const activeStatusId = [COVER.IDS.total, COVER.IDS.threeQuarters, COVER.IDS.half].find(id => actor.statuses.has(id));
-  if ( activeStatusId ) await actor.toggleStatusEffect(activeStatusId, { active: false, overlay: false });
+  if ( desiredStatusId && !actor.statuses.has(desiredStatusId) ) {
+    await actor.toggleStatusEffect(desiredStatusId, { active: true, overlay: false });
+  }
 }
 
 /* -------------------------------------------- */

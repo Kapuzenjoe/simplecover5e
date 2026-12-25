@@ -8,8 +8,14 @@
 - Fixed Clear Cover on Movement removing cover on the combat's scene when a token moved on a different scene.
 - Fixed Clear Cover on Movement showing error notifications when several tokens moved at once.
 - Fixed hover and target labels showing outdated values after a token moved or the hover setting changed.
+- Fixed target labels keeping their old position after changing the hover label position or offsets.
 - Fixed secret blocks in roll dialog notes being visible to players.
 - Fixed the line of sight API function failing when tokens were passed instead of token documents.
+- Fixed cover evaluation failing with an error when walls cut off all corners of a token's space.
+- Fixed cover from active effects on the armor class cover bonus being ignored by attacks and Dexterity saving throws.
+- Fixed outdated cover status effects remaining on actors that get cover from their own effects.
+- Fixed embedded cover being ignored on Dexterity saving throws against space targets or without a placed template.
+- Fixed attack rolls against a living and a defeated target being marked as hit or miss against the living target.
 
 ## 2.3.1
 

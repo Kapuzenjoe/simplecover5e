@@ -57,8 +57,8 @@
         "Hint": "Deckungsprüfungen ignorieren Figuren, die dem Angreifer freundlich gesinnt sind."
       },
       "IgnoreAOECover": {
-        "Name": "Deckung ignorieren: AoE-Schablonen",
-        "Hint": "Überspringt Deckungsprüfungen für Wirkungsbereich-Schablonen.",
+        "Name": "AoE-Deckung ignorieren",
+        "Hint": "Flächeneffekt-Rettungswürfe ignorieren jede Deckung, auch eingebettete, und entfernen manuelle.",
         "Options": {
           "None": "Deaktiviert",
           "Range": "AoE auf Entfernung",

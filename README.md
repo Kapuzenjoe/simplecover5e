@@ -117,7 +117,7 @@ Automation covers rolls, conditions, and clean-up. Library Mode turns all of it 
   Cover stops a Dexterity saving throw with a notice.
 - **Area effects.** Cover for an area effect is measured from the effect's origin, the placed template,
   instead of from the caster. Effects that target a space, and wall and ring templates, are not evaluated.
-  Ignore Cover: AoE Templates can skip ranged or all area effects as well.
+  Ignore AoE Cover can skip ranged or all area effects as well.
 - **Roll dialog.** The Cover note in attack and saving throw dialogs follows Cover Hints, and the roller can
   change the level before rolling.
 - **GM indicator.** With GM Chat Cover Change Indicators on, the GM sees a warning icon with a tooltip on the
