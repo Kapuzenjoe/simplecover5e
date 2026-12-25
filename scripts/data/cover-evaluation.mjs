@@ -18,7 +18,7 @@ import {
  */
 
 /**
- * Evaluates DMG-style cover and line of sight (LOS) of a target against an attacker on one scene.
+ * Evaluates DMG-style cover of a target against an attacker on one scene, including whether the target can be reached.
  * The cover evaluation tests Cover Lines against walls, creature occluder prisms, and Region Obstacle behaviors,
  * and returns the best (least blocked) sampling outcome.
  */
@@ -40,7 +40,7 @@ export default class CoverEvaluation {
   /** @type {DebugTokenShapes|null} The debug geometry collected during the evaluation, if debugging. */
   #debugShapes;
 
-  /** @type {LosResult|null} The LOS result of the last evaluation, if it was tested. */
+  /** @type {LosResult|null} The reach check result of the last evaluation, if it was tested. */
   #los = null;
 
   /** @type {boolean} Whether a creature or Region Obstacle gave Total Cover. */
@@ -73,7 +73,7 @@ export default class CoverEvaluation {
    * @param {TokenDocument} targetDoc The target token document.
    * @param {Scene} scene The scene on which both are evaluated.
    * @param {object} [options={}]
-   * @param {boolean|null} [options.debug=null] Whether to collect debug geometry and test every LOS point.
+   * @param {boolean|null} [options.debug=null] Whether to collect debug geometry and test every reach check point.
    *   Null uses the module debug setting.
    */
   constructor(attackerDoc, targetDoc, scene, { debug=null }={}) {
@@ -138,7 +138,7 @@ export default class CoverEvaluation {
   /* -------------------------------------------- */
 
   /**
-   * The LOS result of the last cover evaluation.
+   * The reach check result of the last cover evaluation.
    * @type {LosResult|null}
    */
   get los() {
@@ -200,9 +200,9 @@ export default class CoverEvaluation {
   /* -------------------------------------------- */
 
   /**
-   * Evaluate whether the attacker has line of sight (LOS) to the target, considering walls only.
+   * Evaluate whether any point of the target can be reached from the attacker's vision origin, considering walls only.
    * The test samples target visibility points and reports which points are blocked.
-   * @returns {LosResult} The LOS result and sampled target points.
+   * @returns {LosResult} The reach check result and sampled target points.
    */
   evaluateLOS() {
     const attacker = this.#attacker;
@@ -266,11 +266,18 @@ export default class CoverEvaluation {
   /* -------------------------------------------- */
 
   /**
-   * Collect the enabled Cover Obstacle behaviors of the scene together with their results for the pair.
+   * Collect the enabled Cover Obstacle behaviors on the Levels of the attacker, the target, and between them,
+   * together with their results for the pair.
    * @returns {object[]} The obstacle behaviors, each with its result for the pair or null if it depends on the line.
    */
   #collectRegionObstacles() {
+    const { levels } = this.#scene;
+    const ends = [this.#attacker, this.#target]
+      .map(doc => levels.get(doc?.level?.id ?? doc?.level) ?? this.#level);
+    const [low, high] = ends.map(level => level.elevation.base).sort((a, b) => a - b);
+    const spanned = ends.concat(levels.filter(l => (l.elevation.base > low) && (l.elevation.base < high)));
     return (this.#scene.regions?.contents ?? [])
+      .filter(region => spanned.some(level => region.includedInLevel(level)))
       .flatMap(region => region.behaviors.contents)
       .filter(b => !b.disabled && (b.type === COVER_OBSTACLE_TYPE))
       .map(b => ({ obstacle: b.system, tokenResult: b.system.evaluateTokens(this.#attacker, this.#target) }));
@@ -394,9 +401,9 @@ export default class CoverEvaluation {
     }
 
     corners.forEach(c => c.elevation = center?.elevation ?? 0);
-    corners.forEach(c => c.level = center?.level ?? null);
 
     td._constrainTestPoints(corners, {});
+    corners.forEach(c => c.level = center?.level ?? null);
     return corners;
   }
 

@@ -20,8 +20,8 @@
 
 /**
  * @typedef LosResult
- * @property {boolean} hasLOS Whether at least one sampled point has line of sight.
- * @property {LosPoint[]} targetLosPoints The sampled target points used for the LOS test.
+ * @property {boolean} hasLOS Whether at least one sampled point can be reached.
+ * @property {LosPoint[]} targetLosPoints The sampled target points used for the reach check.
  */
 
 /**
@@ -50,7 +50,7 @@
  * @property {CoverLevel} lineCover The cover level this Cover Line contributes.
  * @property {boolean} blocked Whether the sampled segment is blocked.
  * @property {DebugProbe[]|null} probes Heights probed along this line, or null without debug output.
- * @property {boolean} [reach] Whether the reach test lowered this Cover Line from Total Cover.
+ * @property {boolean} [reach] Whether the reach check lowered this Cover Line from Total Cover.
  */
 
 /**
@@ -64,7 +64,7 @@
  * @typedef CoverDebugOptions
  * @property {DebugSegment[]} [segments=[]] The sampled cover segments to draw.
  * @property {DebugTokenShapes|null} [tokenShapes=null] Optional token and occluder outlines to draw.
- * @property {LosPoint[]} [targetLosPoints=[]] Optional LOS sample points to draw.
+ * @property {LosPoint[]} [targetLosPoints=[]] Optional reach check sample points to draw.
  */
 
 /**
@@ -95,7 +95,7 @@
  * @typedef CoverTargetResult
  * @property {Token|TokenDocument} target The evaluated target.
  * @property {CoverEvaluationResult} result The cover result for the target.
- * @property {LosResult} los The LOS result for the target.
+ * @property {LosResult} los The reach check result for the target.
  */
 
 /**

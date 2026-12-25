@@ -21,11 +21,11 @@
       },
       "RemoveOnCombat": {
         "Name": "Deckung bei Zugwechsel entfernen",
-        "Hint": "Entfernt Deckungseffekte bei Zugwechseln im Kampf, im konfigurierten Geltungsbereich."
+        "Hint": "Entfernt Deckungseffekte bei Zugwechsel und Kampfende."
       },
       "RemoveOnMove": {
         "Name": "Deckung bei Bewegung entfernen",
-        "Hint": "Entfernt Deckungseffekte, wenn sich eine Figur bewegt, im konfigurierten Geltungsbereich."
+        "Hint": "Entfernt Deckungseffekte, wenn sich eine Figur während eines Kampfes bewegt."
       },
       "coverHints": {
         "Name": "Deckungshinweise in Würfen",
@@ -57,8 +57,8 @@
         "Hint": "Deckungsprüfungen ignorieren Figuren, die dem Angreifer freundlich gesinnt sind."
       },
       "IgnoreAOECover": {
-        "Name": "Deckung ignorieren: AoE-Schablonen",
-        "Hint": "Überspringt Deckungsprüfungen für Wirkungsbereich-Schablonen.",
+        "Name": "AoE-Deckung ignorieren",
+        "Hint": "Flächeneffekt-Rettungswürfe ignorieren jede Deckung, auch eingebettete, und entfernen manuelle.",
         "Options": {
           "None": "Deaktiviert",
           "Range": "AoE auf Entfernung",
@@ -171,7 +171,8 @@
         "Label": "Deckungsautomatisierung",
         "Hint": "Konfiguriere Deckungsautomatisierung und welche Informationen in Wurfdialogen angezeigt werden. Wenn der Library Mode aktiv ist, ist die gesamte Automatisierung deaktiviert und dieses Menü gesperrt.",
         "Groups": {
-          "General": "Automatisierung"
+          "General": "Automatisierung",
+          "Combat": "Kampf"
         },
         "LibraryModeWarning": "Library Mode ist aktiv. Automatisierungsfunktionen sind deaktiviert. Siehe Wiki: https://github.com/Kapuzenjoe/simplecover5e/wiki/API-(Library-Mode). Einige Module können den Library Mode automatisch aktivieren (z. B. Midi-QOL)."
       }

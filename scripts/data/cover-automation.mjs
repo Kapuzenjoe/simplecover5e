@@ -8,7 +8,7 @@ import { getCover, getCoverForTargets } from "../api.mjs";
 /**
  * @import { CoverLevel, Position } from "../_types.mjs";
  */
-import { clearSystemCoverEffects, setCoverStatusViaGM } from "./cover-status.mjs";
+import { clearSystemCoverEffects, getActorCoverStates, setCoverStatusViaGM } from "./cover-status.mjs";
 
 const EXCLUDED_UNITS = new Set(["self", "touch", "special"]);
 
@@ -55,7 +55,7 @@ export async function clearCoverOnCombatChange(combat) {
  */
 export async function clearCoverOnMovement(token) {
   const active = game.combats?.active;
-  if ( !active ) return;
+  if ( !active?.combatants.some(c => c.sceneId === token.parent.id) ) return;
   if ( !rollAutomationEnabled(active) ) return;
   if ( !game.users.activeGM?.isSelf ) return;
   if ( !game.settings.get(MODULE_ID, SETTING_KEYS.RMV_ON_MOVE) ) return;
@@ -195,7 +195,7 @@ export function onPreRollAttack(config, dialog, message) {
       message,
       targetActor,
       desiredBonus: resolvedBonus,
-      singleTarget: targets.length === 1
+      singleTarget: message?.data?.system?.targets?.length === 1
     });
 
     setCoverTarget(message, targetActor, resolvedCover);
@@ -243,10 +243,10 @@ export function onPreRollSavingThrow(config, dialog, message) {
   const ignoreAoe = game.settings.get(MODULE_ID, SETTING_KEYS.IGNORE_AOE);
 
   let attacker = source;
-  let forceNoCover = (templateType !== "") && (
+  const ignoreCover = (templateType !== "") && (
     (ignoreAoe === "all") || ((ignoreAoe === "range") && !EXCLUDED_UNITS.has(rangeUnits))
   );
-  forceNoCover ||= (activity.target?.affects?.type ?? "") === "space";
+  let forceNoCover = ignoreCover || ((activity.target?.affects?.type ?? "") === "space");
 
   if ( !forceNoCover && templateType && !EXCLUDED_UNITS.has(rangeUnits) ) {
     const origin = resolveAoEOrigin(activity, targetToken, source);
@@ -257,9 +257,10 @@ export function onPreRollSavingThrow(config, dialog, message) {
   if ( !forceNoCover && !attacker ) return;
 
   if ( forceNoCover ) {
-    void setCoverStatusViaGM(actor.uuid, "none");
-    setSaveCoverBonus(config.rolls?.[0], 0, "none");
-    setCoverTarget(message, actor, "none");
+    const cover = ignoreCover ? "none" : getActorCoverStates(actor).embeddedCover;
+    void setCoverStatusViaGM(actor.uuid, cover);
+    setSaveCoverBonus(config.rolls?.[0], COVER.BONUS[cover], cover);
+    setCoverTarget(message, actor, cover);
     return;
   }
 

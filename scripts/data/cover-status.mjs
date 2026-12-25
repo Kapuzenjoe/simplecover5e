@@ -6,12 +6,25 @@ import { log } from "../utils.mjs";
  * @import { ActorCoverStates, CoverLevel, CoverRemovalScope } from "../_types.mjs";
  */
 
+const clearCoverSemaphore = new foundry.utils.Semaphore(1);
+
 /**
- * Clear module-managed system cover effects for the configured scope.
+ * Clear module-managed system cover effects for the configured scope, serialized to avoid duplicate deletions.
  * @param {Combat|null} combat The active combat, if any.
  * @returns {Promise<void>} Resolves when the batch delete operation has settled.
  */
-export async function clearSystemCoverEffects(combat) {
+export function clearSystemCoverEffects(combat) {
+  return clearCoverSemaphore.add(_clearSystemCoverEffects, combat);
+}
+
+/* -------------------------------------------- */
+
+/**
+ * Delete module-managed system cover effects for the configured scope.
+ * @param {Combat|null} combat The active combat, if any.
+ * @returns {Promise<void>}
+ */
+async function _clearSystemCoverEffects(combat) {
   try {
     const scope = game.settings.get(MODULE_ID, SETTING_KEYS.COVER_SCOPE);
     const targets = resolveTokensForScope(combat, scope);
@@ -52,8 +65,12 @@ export async function clearSystemCoverEffects(combat) {
 export function getActorCoverStates(actor) {
   const effects = actor?.appliedEffects ?? [];
   const systemCoverEffects = getSystemCoverEffects();
+  const effectBonus = actor?.overrides?.system?.attributes?.ac?.cover ?? 0;
 
   let embeddedCover = "none";
+  if ( effectBonus >= COVER.BONUS.threeQuarters ) embeddedCover = "threeQuarters";
+  else if ( effectBonus >= COVER.BONUS.half ) embeddedCover = "half";
+
   for ( const effect of effects ) {
     const isSystemEffect = systemCoverEffects.some(({ effectId }) => effect.id === effectId);
     if ( isSystemEffect ) continue;
@@ -185,14 +202,14 @@ async function _applyCoverStatus(actor, cover) {
 async function _toggleCoverStatus(actor, cover) {
   const desiredStatusId = COVER.IDS[cover];
 
-  if ( desiredStatusId ) {
-    if ( actor.statuses.has(desiredStatusId) ) return;
-    await actor.toggleStatusEffect(desiredStatusId, { active: true, overlay: false });
-    return;
-  }
+  const staleIds = getSystemCoverEffects()
+    .filter(({ statusId, effectId }) => (statusId !== desiredStatusId) && actor.effects.has(effectId))
+    .map(({ effectId }) => effectId);
+  if ( staleIds.length ) await actor.deleteEmbeddedDocuments("ActiveEffect", staleIds);
 
-  const activeStatusId = [COVER.IDS.total, COVER.IDS.threeQuarters, COVER.IDS.half].find(id => actor.statuses.has(id));
-  if ( activeStatusId ) await actor.toggleStatusEffect(activeStatusId, { active: false, overlay: false });
+  if ( desiredStatusId && !actor.statuses.has(desiredStatusId) ) {
+    await actor.toggleStatusEffect(desiredStatusId, { active: true, overlay: false });
+  }
 }
 
 /* -------------------------------------------- */

@@ -164,6 +164,7 @@ export function initApi() {
     getLibraryMode,
     getLOS,
     getTokenTokenDistance,
+    removeDialogNote,
     setDialogNote,
     setLibraryMode
   };
@@ -227,6 +228,20 @@ export function setDialogNote(dialogConfig, note={}) {
 /* -------------------------------------------- */
 
 /**
+ * Remove a target's note from a roll dialog. An open dialog drops it on its next render.
+ * @param {BasicRollDialogConfiguration|RollConfigurationDialog} dialogConfig The dialog configuration object.
+ * @param {string} target The target identifier the note was set with.
+ * @returns {void}
+ */
+export function removeDialogNote(dialogConfig, target) {
+  const notes = dialogConfig?.options?.[MODULE_ID]?.notes;
+  const index = notes?.findIndex(note => note.target === String(target)) ?? -1;
+  if ( index !== -1 ) notes.splice(index, 1);
+}
+
+/* -------------------------------------------- */
+
+/**
  * Evaluate the cover workflow for a prepared attacker/target pair.
  * @param {TokenDocument5e|Position} attackerDoc The attacking token document or a generic position.
  * @param {TokenDocument} targetDoc The target token document.
@@ -236,7 +251,7 @@ export function setDialogNote(dialogConfig, note={}) {
  * @param {Activity5e|null} [options.activity=null] The activity being evaluated for cover rules.
  * @param {string} [options.attackMode=""] The attack mode of the roll, used for the activity's ignore-cover rules.
  * @param {boolean} [options.includeEmbeddedCover=false] Whether embedded cover effects should be considered.
- * @returns {{ result: CoverEvaluationResult, los: LosResult }} The final cover result and LOS data.
+ * @returns {{ result: CoverEvaluationResult, los: LosResult }} The final cover result and reach check data.
  */
 function evaluateTargetCover(attackerDoc, targetDoc, scene, {
   debug = false,
@@ -281,13 +296,15 @@ function getLibraryMode() {
 /* -------------------------------------------- */
 
 /**
- * Evaluate line of sight (LOS) from an attacker to a target.
- * @param {TokenDocument5e|Position} attackerDoc The attacking token document or a generic position.
- * @param {TokenDocument} targetDoc The target token document.
+ * Check whether any point of the target can be reached from the attacker's vision origin.
+ * @param {Token5e|TokenDocument5e|Position} attacker The attacking token, token document, or generic position.
+ * @param {Token|TokenDocument} target The target token or token document.
  * @param {{ scene?: Scene }|null} [ctx=null] A legacy evaluation context. Only its scene is used.
- * @returns {LosResult|null} The LOS result and sampled target points.
+ * @returns {LosResult|null} The reach check result and sampled target points.
  */
-function getLOS(attackerDoc, targetDoc, ctx=null) {
+function getLOS(attacker, target, ctx=null) {
+  const attackerDoc = attacker?.document ?? attacker;
+  const targetDoc = target?.document ?? target;
   const scene = ctx?.scene ?? targetDoc?.parent ?? canvas?.scene;
   if ( !scene ) return null;
 

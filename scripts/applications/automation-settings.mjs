@@ -22,13 +22,18 @@ export default class SimpleCoverAutomationSettingsConfig extends SimpleCoverBase
       keys: [
         SETTING_KEYS.COVER_HINTS,
         SETTING_KEYS.COVER_HINTS_GM_MESSAGE,
-        SETTING_KEYS.IGNORE_AOE,
-        SETTING_KEYS.COVER_SCOPE,
-        SETTING_KEYS.ONLY_IN_COMBAT,
-        SETTING_KEYS.RMV_ON_COMBAT,
-        SETTING_KEYS.RMV_ON_MOVE
+        SETTING_KEYS.IGNORE_AOE
       ],
       legend: "SIMPLE_COVER_5E.Settings.AutomationMenu.Groups.General"
+    },
+    {
+      keys: [
+        SETTING_KEYS.ONLY_IN_COMBAT,
+        SETTING_KEYS.RMV_ON_COMBAT,
+        SETTING_KEYS.RMV_ON_MOVE,
+        SETTING_KEYS.COVER_SCOPE
+      ],
+      legend: "SIMPLE_COVER_5E.Settings.AutomationMenu.Groups.Combat"
     }
   ];
 

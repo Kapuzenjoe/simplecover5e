@@ -230,17 +230,15 @@ export function onRefreshToken(token, flags) {
 /* -------------------------------------------- */
 
 /**
- * Update the labels of all targeted tokens after the controlled token or a targeted token has moved.
+ * Update the labels of all targeted tokens and of the hovered token after a token has moved.
  * @param {TokenDocument5e} document The token document that moved.
  * @param {TokenMovementOperation} movement The movement of the token.
- * @returns {Promise<void>} Resolves after the labels have been updated.
+ * @returns {Promise<void>} Resolves after the label update has been requested.
  */
 export async function onMoveToken(document, movement) {
-  if ( !game.settings.get(MODULE_ID, SETTING_KEYS.TARGET_LABELS) ) return;
-  const token = document.object;
-  if ( !token || (!token.controlled && !game.user.targets.has(token)) ) return;
+  if ( !document.object ) return;
   await movement.animation.ended;
-  refreshTargetLabels();
+  refreshTargetLabelsDebounced();
 }
 
 /* -------------------------------------------- */
